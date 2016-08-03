@@ -1,0 +1,62 @@
+# Environment Variables
+* **`$SPAM`**: Get the env var `SPAM`
+* **`${...}`**: Get the entire environment
+* **`${'SP'+'AM'}`**: Get the env var from an expression (eg, `SPAM`)
+
+## Types
+* **`\w*PATH`**: list of strings
+* **`\w*DIRS`**: list of strings
+More: [Environment Variables](http://xon.sh/envvars.html)
+
+# Subprocess
+
+* **`$()`**: Captures output, returns stdout
+* **`!()`**: Captures output, returns [CompletedCommand](http://xon.sh/api/proc.html#xonsh.proc.CompletedCommand)
+  (Truthy if successful, compares to integers, iterates over lines of stdout)
+* **`$[]`**: Output passed, returns `None`
+* **`![]`**: Output passed, returns [CompletedCommand](http://xon.sh/api/proc.html#xonsh.proc.CompletedCommand)
+* **`@()`**: Evaluate Python. `str` (not split), sequence, or callable (in the same form as callable aliases)
+* **`@$()`**: Execute and split
+
+* **`|`**: Shell-style pipe
+* **`and`**, **`or`**: Logically joined commands, lazy
+* **`&&`**, **`||`**: Same
+
+* **`COMMAND &`**: Background into job (May use `jobs`, `fg`, `bg`)
+
+## Redirection
+* **`>`**: Write (stdout) to
+* **`>>`**: Append (stdout) to
+* **`</spam/eggs`**: Use file for stdin
+* **`out`**, **`o`**
+* **`err`**, **`e`**
+* **`all`**, **`a`** (left-hand side only)
+
+```
+>>> COMMAND1 e>o < input.txt | COMMAND2 > output.txt e>> errors.txt
+```
+
+# Globbing
+* Shell-like globs: Default in subprocess
+* **`` `re` ``**: Glob by regular expression (Python and Subprocess)
+* **``g`glob` ``**: Glob by wildcard (Python and Subprocess)
+* **``@spam`egg` ``**: Glob by custom function `spam(s)` (Python and Subprocess)
+
+# Help
+* **`?`**: regular help, inline
+* **`??`**: regular superhelp, inline
+
+# Builtins
+* **`compilex()`**:
+* **`evalx()`**:
+* **`execx()`**:
+
+# Aliases
+* **`aliases['g'] = 'git status -sb'`**
+* **`aliases['gp'] = ['git', 'pull']`**
+* **`aliases['gp'] = lambda ...: ...`** (See below)
+
+## Callables
+Forms:
+* **`(args, stdin=None)`**: Strings, return `None`, `stdout`, or `stdout, stderr, return_value`
+* **`(args, stdin, stdout, stderr)`**: file-like, return `return_value`
