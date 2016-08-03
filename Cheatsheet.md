@@ -1,12 +1,12 @@
 # Environment Variables
 * **`$SPAM`**: Get the env var `SPAM`
-* **`${...}`**: Get the entire environment
+* **`${...}`**: Get the entire environment (as a dict like object)
 * **`${'SP'+'AM'}`**: Get the env var from an expression (eg, `SPAM`)
 
-## Types
-* **`\w*PATH`**: list of strings
-* **`\w*DIRS`**: list of strings
-More: [Environment Variables](http://xon.sh/envvars.html)
+## Environment varialbe types
+* **`$\w*PATH`**: list of strings
+* **`$\w*DIRS`**: list of strings
+More: [Types of environment variables](http://xon.sh/tutorial.html#environment-types)
 
 # Subprocess
 
