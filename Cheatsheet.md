@@ -4,7 +4,7 @@
 * **`${'SP'+'AM'}`**: Get the env var from an expression (eg, `SPAM`)
 * [Xonsh Environment Variables](http://xon.sh/envvars.html)
 
-## Environment varialbe types
+## Environment variable types
 * **`$\w*PATH`**: list of strings
 * **`$\w*DIRS`**: list of strings
 
